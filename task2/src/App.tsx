@@ -33,3 +33,15 @@ function App() {
 }
 
 export default App
+import SearchApp from './SearchApp';
+
+function App() {
+  return (
+    <div>
+      <h1>Lab 5.2: Typing State & Events</h1>
+      <SearchApp />
+    </div>
+  );
+}
+
+export default App;

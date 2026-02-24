@@ -1,35 +1,28 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import UserCard from './UserCard';
+import SkillList from './SkillList';
+import { User, Skill } from './types';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const sampleUser: User = {
+    name: "Nurgazy",
+    email: "nurgazy@mail.com",
+    age: 21
+  };
+
+  const sampleSkills: Skill[] = [
+    { id: 1, name: "React", level: "Intermediate" },
+    { id: 2, name: "TypeScript", level: "Beginner" }
+  ];
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div>
+      <h1>Lab 5.1: Typed Components</h1>
+      <UserCard user={sampleUser} isActive={true}>
+        <p>Bio: Student learning TypeScript and React.</p>
+        <SkillList skills={sampleSkills} />
+      </UserCard>
+    </div>
+  );
 }
 
-export default App
+export default App;
